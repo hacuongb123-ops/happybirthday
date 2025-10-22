@@ -72,7 +72,7 @@ h1{margin:0 0 8px;font-size:clamp(28px,5.2vw,48px)}
 
     <!-- Section 1 -->
     <section class="section">
-      <div class="photo"><img src="assets/01_siblings.png" alt="Hai chị em"></div>
+      <div class="photo"><img src="01_siblings.png" alt="Hai chị em"></div>
       <div>
         <p class="wish"><strong>Chúc mừng sinh nhật bà chị của ta, khà khà!</strong></p>
         <div class="controls">
@@ -93,19 +93,19 @@ h1{margin:0 0 8px;font-size:clamp(28px,5.2vw,48px)}
         </div>
       </div>
       <div class="photo">
-        <img src="assets/02_childhood.png" alt="Hồi bé đội mũ">
+        <img src="02_childhood.png" alt="Hồi bé đội mũ">
       </div>
     </section>
 
     <!-- Section 3 -->
     <section class="section">
-      <div class="photo"><img src="assets/03_flower.png" alt="Chân dung cùng hoa"></div>
-      <div class="photo"><img src="assets/04_hood.png" alt="Phố về đêm"></div>
+      <div class="photo"><img src="03_flower.png" alt="Chân dung cùng hoa"></div>
+      <div class="photo"><img src="04_hood.png" alt="Phố về đêm"></div>
     </section>
 
     <!-- Section 4 -->
     <section class="section reverse">
-      <div class="photo"><img src="assets/05_icecream.png" alt="Kem ngon nè"></div>
+      <div class="photo"><img src="05_icecream.png" alt="Kem ngon nè"></div>
       <div>
         <p class="wish">Một vài khoảnh khắc dễ thương khác nữa để… làm bằng chứng tuổi trẻ rực rỡ.</p>
         <div class="controls">
@@ -117,8 +117,8 @@ h1{margin:0 0 8px;font-size:clamp(28px,5.2vw,48px)}
     <!-- Section 5 (merged finale) -->
     <section class="section">
       <div>
-        <div class="photo"><img src="assets/07_aodai.png" alt="Áo dài tím dịu, cổng hoa"></div>
-        <div class="photo" style="margin-top:12px"><img src="assets/06_bday_old.png" alt="Cầm bánh sinh nhật năm xưa"></div>
+        <div class="photo"><img src="07_aodai.png" alt="Áo dài tím dịu, cổng hoa"></div>
+        <div class="photo" style="margin-top:12px"><img src="06_bday_old.png" alt="Cầm bánh sinh nhật năm xưa"></div>
       </div>
       <div>
         <div class="cakeWrap">
@@ -176,7 +176,7 @@ document.getElementById('btnRelight').addEventListener('click',()=>{document.que
 const style=document.createElement('style');style.textContent='@keyframes fade{from{opacity:.95}to{opacity:0}}';document.head.appendChild(style);
 
 // audio autoplay + manual
-const audio=new Audio('assets/music.mp3'); audio.loop=true;
+const audio=new Audio('music.mp3'); audio.loop=true;
 function tryAutoplay(){audio.play().catch(()=>{});}
 document.addEventListener('DOMContentLoaded',()=>{setTimeout(tryAutoplay,400)});
 const ab=document.createElement('div');ab.className='audioBox';ab.innerHTML='Nhạc sinh nhật ♪<button id="btnPlay">phát nhạc</button>';document.body.appendChild(ab);
