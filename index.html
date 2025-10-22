@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy Birthday, Chị yêu!</title>
+<meta name="theme-color" content="#caa7ff">
+<style>
+:root{
+  --bg1:#ffe8ff; --bg2:#e6fbff; --glass:rgba(255,255,255,.75);
+  --text:#1a1520; --accent:#a97bff; --rose:#ff4fa3; --gold:#ffcc66;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial;color:var(--text)}
+body{
+  background: radial-gradient(1000px 500px at 20% 10%, #fff7ff 0%, #f3e6ff 48%, #eaffe6 70%, #e4fdff 100%), linear-gradient(120deg,var(--bg1),var(--bg2));
+  background-size: 150% 150%;
+  animation: bg 20s ease-in-out infinite;
+  overflow-x:hidden;
+}
+@keyframes bg{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.wrapper{max-width:1040px;margin:0 auto;padding:18px}
+.card{background:var(--glass);backdrop-filter:blur(10px);border-radius:28px;box-shadow:0 20px 70px rgba(0,0,0,.18);overflow:hidden;position:relative;margin:20px 0;}
+.header{padding:24px 24px 10px 24px}
+.badge{position:absolute;top:14px;right:14px;padding:6px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;letter-spacing:.02em;box-shadow:0 10px 26px rgba(169,123,255,.45)}
+h1{margin:0 0 8px;font-size:clamp(28px,5.2vw,48px)}
+.section{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:center;padding:0 24px 24px}
+.section.reverse{grid-template-columns:.85fr 1.15fr}
+@media (max-width:880px){.section,.section.reverse{grid-template-columns:1fr}}
+.photo{border-radius:18px;overflow:hidden;box-shadow:0 16px 40px rgba(0,0,0,.18)}
+.photo img{width:100%;display:block;object-fit:cover}
+.wish{font-size:clamp(18px,3.1vw,22px);line-height:1.65;margin:10px 0 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.btn{border:none;border-radius:12px;padding:10px 14px;background:#2d1b47;color:#fff;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.btn:hover{transform:translateY(-1px)}
+.typed{border-right:2px solid var(--accent);white-space:nowrap;overflow:hidden}
+.fade{animation:fade .6s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* floating emoji */
+.float{position:fixed;top:-10vh;font-size:20px;opacity:.9;pointer-events:none;user-select:none;animation:drop linear forwards}
+@keyframes drop{0%{transform:translateY(-10vh) rotate(0) scale(.9);opacity:0}10%{opacity:.95}100%{transform:translateY(110vh) rotate(360deg) scale(1.1);opacity:0}}
+
+/* Cake */
+.cakeWrap{position:relative;height:360px;display:grid;place-items:center;perspective:1000px;transform-style:preserve-3d}
+.cake{position:relative;transform:rotateX(18deg);transform-style:preserve-3d;animation:wobble 6s ease-in-out infinite}
+@keyframes wobble{0%,100%{transform:rotateX(18deg)}50%{transform:rotateX(22deg) rotateZ(2deg)}}
+.tier{position:absolute;left:50%;transform:translateX(-50%);width:300px;height:90px;border-radius:50%;background:radial-gradient(ellipse at center,#ffd8f2 0%,#ffc1e6 55%,#ff9bd5 100%);box-shadow:inset 0 20px 40px rgba(255,255,255,.8), inset 0 -10px 30px rgba(0,0,0,.08)}
+.tier:before{content:"";position:absolute;left:0;right:0;top:-30px;height:60px;border-radius:50%;background:radial-gradient(ellipse at center,#fff 0%,#ffe5f5 60%,#ffc6e8 100%);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.tier.t2{width:220px;height:70px;top:-70px}
+.tier.t2:before{top:-24px;height:48px}
+.tier.t1{top:10px}
+.plate{position:absolute;top:120px;left:50%;transform:translateX(-50%);width:360px;height:24px;border-radius:50%;background:radial-gradient(ellipse at center,#fffdf6 0%,#f7efe0 70%,#ecdab5 100%);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.candles{position:absolute;top:-30px;left:50%;transform:translateX(-50%);display:flex;gap:18px}
+.candle{width:14px;height:40px;border-radius:6px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#ffd3e7 6px,#ffd3e7 12px);position:relative;box-shadow:inset 0 -6px 10px rgba(0,0,0,.06)}
+.flame{position:absolute;top:-18px;left:50%;transform:translateX(-50%);width:14px;height:20px;border-radius:10px 10px 10px 10px/16px 16px 8px 8px;background:radial-gradient(circle at 50% 40%,#ffffcc 0%,#ffd86a 45%,#ff8a00 85%);filter:blur(.2px);animation:flicker .16s infinite alternate;transform-origin:bottom center}
+@keyframes flicker{0%{transform:translateX(-50%) rotate(-2deg) scale(1);box-shadow:0 0 12px 6px rgba(255,220,120,.8)}100%{transform:translateX(-50%) rotate(2deg) scale(1.08);box-shadow:0 0 16px 8px rgba(255,200,90,.9)}}
+.smoke{display:none;position:absolute;top:-14px;left:50%;transform:translateX(-50%);font-size:18px;opacity:.85}
+.poem{white-space:pre-line;margin-top:10px;font-size:clamp(18px,3.1vw,22px)}
+
+.audioBox{position:fixed;left:16px;bottom:16px;background:rgba(0,0,0,.6);color:#fff;border-radius:12px;padding:8px 12px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:50}
+.audioBox button{border:none;background:#fff;color:#000;border-radius:10px;padding:6px 10px;margin-left:8px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrapper">
+  <article class="card fade" id="card">
+    <div class="badge">Sinh nhật 🎂</div>
+    <div class="header">
+      <h1 class="typed" id="typed">Happy Birthday, Chị yêu!</h1>
+    </div>
+
+    <!-- Section 1 -->
+    <section class="section">
+      <div class="photo"><img src="assets/01_siblings.png" alt="Hai chị em"></div>
+      <div>
+        <p class="wish"><strong>Chúc mừng sinh nhật bà chị của ta, khà khà!</strong></p>
+        <div class="controls">
+          <button class="btn" id="btnHearts1">Thả tim</button>
+          <button class="btn" id="btnFlowers1">Thả hoa</button>
+          <button class="btn" id="btnConfetti1">Bật pháo hoa 🎆</button>
+          <button class="btn" id="btnNext1">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 -->
+    <section class="section reverse">
+      <div>
+        <p class="wish">Luôn tươi trẻ vui vẻ lạc quan như từ xưa đến giờ nhé<br>(bớt đóng vai ác đi, con nít sợ 😆)</p>
+        <div class="controls">
+          <button class="btn" id="btnNext2">Next →</button>
+        </div>
+      </div>
+      <div class="photo">
+        <img src="assets/02_childhood.png" alt="Hồi bé đội mũ">
+      </div>
+    </section>
+
+    <!-- Section 3 -->
+    <section class="section">
+      <div class="photo"><img src="assets/03_flower.png" alt="Chân dung cùng hoa"></div>
+      <div class="photo"><img src="assets/04_hood.png" alt="Phố về đêm"></div>
+    </section>
+
+    <!-- Section 4 -->
+    <section class="section reverse">
+      <div class="photo"><img src="assets/05_icecream.png" alt="Kem ngon nè"></div>
+      <div>
+        <p class="wish">Một vài khoảnh khắc dễ thương khác nữa để… làm bằng chứng tuổi trẻ rực rỡ.</p>
+        <div class="controls">
+          <button class="btn" id="btnNext3">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 (merged finale) -->
+    <section class="section">
+      <div>
+        <div class="photo"><img src="assets/07_aodai.png" alt="Áo dài tím dịu, cổng hoa"></div>
+        <div class="photo" style="margin-top:12px"><img src="assets/06_bday_old.png" alt="Cầm bánh sinh nhật năm xưa"></div>
+      </div>
+      <div>
+        <div class="cakeWrap">
+          <div class="cake" id="cake">
+            <div class="tier t1"><div class="candles" id="candles1"></div></div>
+            <div class="tier t2"><div class="candles" id="candles2"></div></div>
+            <div class="plate"></div>
+          </div>
+        </div>
+        <p class="poem">Tầm ni chả chúc lắm điều
+Mong luôn hạnh phúc tiền nhiều như mưa
+Chúc chị kiếm được lắm tiền để được bao em đi ăn đi chơi, hẹ hẹ 💸💖</p>
+        <div class="controls">
+          <button class="btn" id="btnBlow">Ấn vào đây thổi nến 🎂</button>
+          <button class="btn" id="btnRelight">Châm nến lại</button>
+          <button class="btn" id="btnConfetti">Bật pháo giấy 🎉</button>
+        </div>
+      </div>
+    </section>
+  </article>
+</div>
+
+<script>
+// typing
+(function(){const el=document.getElementById('typed');const full=el.textContent.trim();el.textContent="";let i=0;function type(){if(i<=full.length){el.textContent=full.slice(0,i);i++;setTimeout(type,70)}else{el.classList.remove('typed')}}setTimeout(type,350)})();
+
+// smooth scroll helpers
+function scrollToSection(idx){
+  const secs = document.querySelectorAll('.section');
+  if (secs[idx]) secs[idx].scrollIntoView({behavior:'smooth'});
+}
+document.getElementById('btnNext1').addEventListener('click',()=>scrollToSection(1));
+document.getElementById('btnNext2').addEventListener('click',()=>scrollToSection(2));
+document.getElementById('btnNext3').addEventListener('click',()=>scrollToSection(4));
+
+// floating emojis
+const HEARTS=["💖","💗","💓","💞","💕","🩷","✨"];
+const FLOWERS=["🌸","🌷","💐","🌹","🌼","🌺","✨"];
+function spawnEmoji(x,set){const e=document.createElement('div');e.className='float';const pool=set==='flower'?FLOWERS:HEARTS;e.textContent=pool[Math.floor(Math.random()*pool.length)];e.style.left=(x??Math.random()*window.innerWidth)+'px';e.style.animationDuration=(5+Math.random()*4)+'s';e.style.fontSize=(18+Math.random()*12)+'px';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}
+setInterval(()=>spawnEmoji(undefined,Math.random()<.5?'heart':'flower'),1400);
+document.addEventListener('click',(ev)=>{if(ev.target.closest('.btn'))return;for(let i=0;i<7;i++){setTimeout(()=>spawnEmoji(ev.clientX+(Math.random()*120-60),Math.random()<.5?'heart':'flower'),i*90)}});
+document.getElementById('btnHearts1').addEventListener('click',()=>{for(let i=0;i<20;i++) setTimeout(()=>spawnEmoji(undefined,'heart'),i*80)});
+document.getElementById('btnFlowers1').addEventListener('click',()=>{for(let i=0;i<20;i++) setTimeout(()=>spawnEmoji(undefined,'flower'),i*80)});
+
+// confetti
+function burstConfetti(n=180){for(let i=0;i<n;i++){const c=document.createElement('div');c.style.position='fixed';c.style.top='-10px';c.style.left=(Math.random()*100)+'%';const size=6+Math.random()*6;c.style.width=size+'px';c.style.height=size+'px';c.style.background=`hsl(${Math.random()*360}, 90%, 60%)`;c.style.opacity='.95';c.style.pointerEvents='none';const rot=Math.random()*360;const dur=3+Math.random()*2;const translate=60+Math.random()*40;c.animate([{transform:`translateY(0) rotate(${rot}deg)`},{transform:`translateY(${translate}vh) rotate(${rot+180+Math.random()*180}deg)`}],{duration:dur*1000,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});document.body.appendChild(c);setTimeout(()=>c.remove(),dur*1000+200);}}
+document.getElementById('btnConfetti1').addEventListener('click',()=>burstConfetti(200));
+document.getElementById('btnConfetti').addEventListener('click',()=>burstConfetti(200));
+
+// candles
+function buildCandles(id,count){const box=document.getElementById(id);box.innerHTML="";for(let i=0;i<count;i++){const c=document.createElement('div');c.className='candle';const f=document.createElement('div');f.className='flame';const s=document.createElement('div');s.className='smoke';s.textContent='💨';c.appendChild(f);c.appendChild(s);box.appendChild(c);}}
+buildCandles('candles1',4); buildCandles('candles2',3);
+document.getElementById('btnBlow').addEventListener('click',()=>{document.querySelectorAll('.flame').forEach(f=>f.style.display='none');document.querySelectorAll('.smoke').forEach(s=>{s.style.display='block';s.style.animation='fade .8s ease forwards'});burstConfetti(200)});
+document.getElementById('btnRelight').addEventListener('click',()=>{document.querySelectorAll('.flame').forEach(f=>f.style.display='block');document.querySelectorAll('.smoke').forEach(s=>s.style.display='none')});
+const style=document.createElement('style');style.textContent='@keyframes fade{from{opacity:.95}to{opacity:0}}';document.head.appendChild(style);
+
+// audio autoplay + manual
+const audio=new Audio('assets/music.mp3'); audio.loop=true;
+function tryAutoplay(){audio.play().catch(()=>{});}
+document.addEventListener('DOMContentLoaded',()=>{setTimeout(tryAutoplay,400)});
+const ab=document.createElement('div');ab.className='audioBox';ab.innerHTML='Nhạc sinh nhật ♪<button id="btnPlay">phát nhạc</button>';document.body.appendChild(ab);
+document.getElementById('btnPlay').addEventListener('click',()=>{if(audio.paused){audio.play();}else{audio.pause();}});
+</script>
+</body>
+</html>
